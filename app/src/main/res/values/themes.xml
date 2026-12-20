@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SwadayaPlayer" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/twilight_bg</item>
+        <item name="android:colorBackground">@color/twilight_bg</item>
+        <item name="android:colorPrimary">@color/twilight_surface</item>
+        <item name="android:colorAccent">@color/accent_sunset</item>
+        <item name="android:statusBarColor">@color/twilight_bg</item>
+        <item name="android:navigationBarColor">@color/twilight_bg</item>
+        <item name="android:textColorPrimary">@color/cream_primary</item>
+        <item name="android:textColorSecondary">@color/cream_secondary</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <style name="Theme.SwadayaPlayer.Fullscreen" parent="Theme.SwadayaPlayer">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

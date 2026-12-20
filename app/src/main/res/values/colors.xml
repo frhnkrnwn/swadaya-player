@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="twilight_bg">#17121F</color>
+    <color name="twilight_surface">#221A2E</color>
+    <color name="twilight_surface_elevated">#2D233D</color>
+    <color name="twilight_border">#3D3052</color>
+    <color name="cream_primary">#FFFBF7</color>
+    <color name="cream_secondary">#D4C8E2</color>
+    <color name="cream_muted">#9D8FB0</color>
+    <color name="accent_sunset">#FF9F1C</color>
+    <color name="accent_sunset_bright">#FFB340</color>
+    <color name="accent_gold">#FFD166</color>
+    <color name="accent_mint">#4ECDC4</color>
+    <color name="status_error">#FF6B6B</color>
+    <color name="status_success">#4ECDC4</color>
+</resources>

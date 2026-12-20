@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Deep plum Warm Twilight backdrop -->
+    <path
+        android:fillColor="#17121F"
+        android:pathData="M0,0h320v180h-320z" />
+    <!-- Ambient twilight accent glow shapes -->
+    <path
+        android:fillAlpha="0.16"
+        android:fillColor="#FF9F1C"
+        android:pathData="M230,-20a110,110 0 1,0 0,220a110,110 0 1,0 0,-220z" />
+    <path
+        android:fillColor="#241B31"
+        android:pathData="M18,18h284a16,16 0 0,1 16,16v112a16,16 0 0,1 -16,16h-284a16,16 0 0,1 -16,-16v-112a16,16 0 0,1 16,-16z" />
+    <path
+        android:fillColor="#3A2D4F"
+        android:pathData="M18,18h284a16,16 0 0,1 16,16v2h-316v-2a16,16 0 0,1 16,-16z" />
+
+    <!-- Left TV Play Emblem -->
+    <path
+        android:fillColor="#FF9F1C"
+        android:pathData="M42,50h72a10,10 0 0,1 10,10v48a10,10 0 0,1 -10,10h-72a10,10 0 0,1 -10,-10v-48a10,10 0 0,1 10,-10z" />
+    <path
+        android:fillColor="#17121F"
+        android:pathData="M47,56h62a5,5 0 0,1 5,5v36a5,5 0 0,1 -5,5h-62a5,5 0 0,1 -5,-5v-36a5,5 0 0,1 5,-5z" />
+    <path
+        android:fillColor="#FFD166"
+        android:pathData="M70,67L93,79L70,91Z" />
+    <path
+        android:fillColor="#FFB340"
+        android:pathData="M60,124h36a3,3 0 0,1 0,6h-36a3,3 0 0,1 0,-6z" />
+
+    <!-- Right stylized channel cards / brand motif -->
+    <path
+        android:fillColor="#FFFBF7"
+        android:pathData="M146,58h118a4,4 0 0,1 0,8h-118a4,4 0 0,1 0,-8z" />
+    <path
+        android:fillColor="#FF9F1C"
+        android:pathData="M146,74h76a3,3 0 0,1 0,6h-76a3,3 0 0,1 0,-6z" />
+    <!-- Mini channel tiles -->
+    <path
+        android:fillColor="#2F2440"
+        android:pathData="M146,94h42a6,6 0 0,1 6,6v22a6,6 0 0,1 -6,6h-42a6,6 0 0,1 -6,-6v-22a6,6 0 0,1 6,-6z" />
+    <path
+        android:fillColor="#FFD166"
+        android:pathData="M150,104h24a2,2 0 0,1 0,4h-24a2,2 0 0,1 0,-4z" />
+    <path
+        android:fillColor="#D4C8E2"
+        android:pathData="M150,114h32a2,2 0 0,1 0,4h-32a2,2 0 0,1 0,-4z" />
+
+    <path
+        android:fillColor="#2F2440"
+        android:pathData="M202,94h42a6,6 0 0,1 6,6v22a6,6 0 0,1 -6,6h-42a6,6 0 0,1 -6,-6v-22a6,6 0 0,1 6,-6z" />
+    <path
+        android:fillColor="#FF9F1C"
+        android:pathData="M206,104h24a2,2 0 0,1 0,4h-24a2,2 0 0,1 0,-4z" />
+    <path
+        android:fillColor="#D4C8E2"
+        android:pathData="M206,114h32a2,2 0 0,1 0,4h-32a2,2 0 0,1 0,-4z" />
+</vector>

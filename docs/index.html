@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swadaya Player — Pemutar M3U Android TV yang Hangat &amp; Gesit</title>
+  <meta name="description" content="Pemutar IPTV M3U mandiri berbahasa Indonesia untuk Android TV. Bawa playlist M3U milikmu sendiri lewat QR dari HP, URL, atau berkas lokal.">
+  <style>
+    :root {
+      --cream-bg: #FFFBF5;
+      --cream-surface: #FFF3E2;
+      --cream-card: #FFFFFF;
+      --cream-border: #F0D9B8;
+      --ink-primary: #1E1729;
+      --ink-secondary: #4B3D5E;
+      --sunset-orange: #FF9F1C;
+      --sunset-bright: #FFB340;
+      --sunset-deep: #8A3E00;
+      --badge-bg: #FFE7C2;
+      --twilight-bg: #17121F;
+      --twilight-surface: #221A2E;
+      --twilight-elevated: #2D233D;
+      --twilight-border: #3D3052;
+      --twilight-cream: #FFFBF7;
+      --twilight-sub: #D4C8E2;
+      --twilight-muted: #9D8FB0;
+      --gold: #FFD166;
+      --mint: #4ECDC4;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --max-w: 1140px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--cream-bg);
+      background-image: radial-gradient(circle at 88% 8%, rgba(255, 159, 28, 0.14), transparent 36%),
+                        radial-gradient(circle at 10% 30%, rgba(255, 209, 102, 0.18), transparent 32%);
+      color: var(--ink-primary);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--ink-primary);
+      color: var(--twilight-cream);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--sunset-deep);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Header */
+    .site-header {
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(240, 217, 184, 0.7);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink-primary);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--twilight-bg);
+      color: var(--sunset-orange);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(23, 18, 31, 0.16);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.1rem;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text span {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--sunset-deep);
+    }
+
+    .nav-links a.btn-small {
+      background: var(--ink-primary);
+      color: var(--twilight-cream);
+      padding: 9px 16px;
+      border-radius: 10px;
+    }
+
+    .nav-links a.btn-small:hover {
+      background: #2C213D;
+      color: var(--twilight-cream);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--sunset-deep);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 99px;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 4.2vw, 3.05rem);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+    }
+
+    .hero p.lead {
+      margin: 0 0 26px;
+      font-size: 1.08rem;
+      color: var(--ink-secondary);
+      max-width: 60ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--sunset-orange);
+      color: var(--twilight-bg);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 14px 24px;
+      border-radius: 14px;
+      border: 2px solid #E58807;
+      box-shadow: 0 8px 20px rgba(255, 159, 28, 0.28);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--sunset-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      background: var(--cream-card);
+      color: var(--ink-primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1.5px solid var(--cream-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--cream-surface);
+    }
+
+    .hero-meta {
+      margin-top: 18px;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    /* CSS TV UI Illustration */
+    .tv-showcase {
+      margin-top: 8px;
+    }
+
+    .tv-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .illustration-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--cream-surface);
+      border: 1px solid var(--cream-border);
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+
+    .tab-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background: var(--cream-card);
+      color: var(--ink-secondary);
+      border: 1.5px solid var(--cream-border);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--twilight-bg);
+      color: var(--sunset-bright);
+      border-color: var(--twilight-bg);
+    }
+
+    .tv-frame {
+      background: #0F0B14;
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: 0 24px 54px rgba(30, 23, 41, 0.22);
+      border: 3px solid #2A2038;
+    }
+
+    .tv-screen {
+      background: var(--twilight-bg);
+      color: var(--twilight-cream);
+      border-radius: 14px;
+      padding: 20px;
+      min-height: 360px;
+      overflow: hidden;
+      border: 1px solid var(--twilight-border);
+    }
+
+    .tv-stand {
+      width: 130px;
+      height: 8px;
+      background: #2C223B;
+      border-radius: 0 0 10px 10px;
+      margin: 0 auto;
+    }
+
+    .mock-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(61, 48, 82, 0.7);
+    }
+
+    .mock-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mock-play {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--sunset-orange);
+      color: var(--twilight-bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .mock-search {
+      flex: 1;
+      min-width: 150px;
+      background: #110D18;
+      border: 1px solid var(--twilight-border);
+      color: var(--twilight-muted);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+    }
+
+    .mock-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mock-pill {
+      background: var(--twilight-elevated);
+      border: 1px solid var(--twilight-border);
+      color: var(--twilight-sub);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .mock-body {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .mock-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mock-sidebar {
+      background: var(--twilight-surface);
+      border: 1px solid #2F2440;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mock-cat {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--twilight-sub);
+    }
+
+    .mock-cat.active {
+      background: rgba(255, 159, 28, 0.16);
+      border: 1px solid rgba(255, 159, 28, 0.65);
+      color: var(--twilight-cream);
+      font-weight: 700;
+    }
+
+    .mock-cat span.cnt {
+      font-size: 0.72rem;
+      color: var(--sunset-bright);
+      background: #110D18;
+      padding: 1px 7px;
+      border-radius: 99px;
+    }
+
+    .mock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 10px;
+    }
+
+    .mock-ch-card {
+      background: var(--twilight-surface);
+      border: 1.5px solid #2F2440;
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      gap: 11px;
+      align-items: center;
+    }
+
+    .mock-ch-card.focused {
+      background: #382B4C;
+      border: 2.5px solid var(--sunset-orange);
+      transform: scale(1.015);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .mock-tile {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--twilight-cream);
+    }
+
+    .mock-ch-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .mock-ch-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mock-num {
+      color: var(--sunset-orange);
+      font-weight: 800;
+      font-size: 0.76rem;
+    }
+
+    .mock-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    .mock-hd {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--sunset-bright);
+      background: rgba(255, 159, 28, 0.16);
+      border: 1px solid rgba(255, 159, 28, 0.5);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .mock-epg {
+      font-size: 0.73rem;
+      color: var(--twilight-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 3px;
+    }
+
+    .mock-epg-next {
+      font-size: 0.69rem;
+      color: var(--twilight-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Alternate Mock Panels */
+    .mock-panel[hidden] {
+      display: none !important;
+    }
+
+    .qr-mock-box {
+      background: var(--twilight-surface);
+      border: 1.5px solid var(--twilight-border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .css-qr {
+      width: 124px;
+      height: 124px;
+      background: var(--twilight-cream);
+      border: 3px solid var(--sunset-orange);
+      border-radius: 12px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .css-qr i {
+      display: block;
+      background: var(--twilight-bg);
+      border-radius: 2px;
+    }
+
+    .css-qr i.w {
+      background: transparent;
+    }
+
+    .player-mock {
+      background: linear-gradient(155deg, #1F1830 0%, #120E1A 60%, #261B30 100%);
+      border-radius: 12px;
+      padding: 16px;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--twilight-border);
+    }
+
+    .osd-bar {
+      background: rgba(34, 26, 46, 0.92);
+      border: 1px solid var(--twilight-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    .osd-progress {
+      height: 4px;
+      background: #110D18;
+      border-radius: 99px;
+      margin: 7px 0;
+      overflow: hidden;
+    }
+
+    .osd-progress > span {
+      display: block;
+      width: 58%;
+      height: 100%;
+      background: var(--sunset-orange);
+    }
+
+    /* Honest Positioning Banner */
+    .honest-strip {
+      margin: 44px 0;
+      background: var(--cream-surface);
+      border: 1.5px solid var(--cream-border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .honest-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .honest-strip h2 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+    }
+
+    .honest-strip p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 0.97rem;
+    }
+
+    .honest-points {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .honest-points li {
+      background: var(--cream-card);
+      border: 1px solid var(--cream-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Feature Grid */
+    .section {
+      padding: 36px 0 48px;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--ink-secondary);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--cream-card);
+      border: 1.5px solid var(--cream-border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--badge-bg);
+      color: var(--sunset-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* Steps Section */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--twilight-bg);
+      color: var(--twilight-cream);
+      border-radius: 18px;
+      padding: 24px;
+      border: 1px solid var(--twilight-border);
+    }
+
+    .step-num {
+      display: inline-block;
+      color: var(--sunset-bright);
+      background: rgba(255, 159, 28, 0.16);
+      padding: 3px 11px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.14rem;
+    }
+
+    .step-card p {
+      margin: 0;
+      color: var(--twilight-sub);
+      font-size: 0.93rem;
+    }
+
+    /* Closing CTA & Footer */
+    .closing-cta {
+      margin: 20px 0 56px;
+      background: var(--twilight-bg);
+      color: var(--twilight-cream);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border: 2px solid var(--twilight-border);
+    }
+
+    .closing-cta h2 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+    }
+
+    .closing-cta p {
+      margin: 0;
+      color: var(--twilight-sub);
+      max-width: 54ch;
+    }
+
+    .site-footer {
+      border-top: 1.5px solid var(--cream-border);
+      background: var(--cream-surface);
+      padding: 32px 0 40px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .footer-disclaimer {
+      max-width: 64ch;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-weight: 700;
+    }
+
+    .footer-links a {
+      color: var(--ink-primary);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--sunset-deep);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <span class="brand-text">
+          <strong>Swadaya Player</strong>
+          <span>Pemutar M3U Android TV</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi halaman">
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-pakai">Cara Pakai</a>
+        <a href="#prinsip-legal">Bawa Playlist Sendiri</a>
+        <a class="btn-small" href="https://github.com/frhnkrnwn/swadaya-player/releases" rel="noopener">Unduh APK</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten-utama">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">100% Bahasa Indonesia • Tema Warm Twilight</span>
+          <h1>Bawa playlist M3U kamu sendiri, nikmati dengan nyaman dari sofa ruang keluarga.</h1>
+          <p class="lead">
+            Swadaya Player dirancang khusus untuk layar 1080p Android TV dan navigasi remote D-pad.
+            Tanpa saluran bawaan bajakan, tanpa iklan mengganggu—cukup pindai kode QR dari HP lalu mulai menonton.
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary" href="https://github.com/frhnkrnwn/swadaya-player/releases" rel="noopener">
+              <span>⬇ Unduh di GitHub Releases</span>
+            </a>
+            <a class="btn-secondary" href="#cara-pakai">Lihat Cara Pakai</a>
+          </div>
+          <p class="hero-meta">
+            Mendukung Android TV 6.0+ (minSdk 23) • Media3 ExoPlayer (HLS, DASH, MP4) • Gratis &amp; mandiri
+          </p>
+        </div>
+
+        <div class="tv-showcase" aria-label="Ilustrasi antarmuka aplikasi di layar TV">
+          <div class="tv-tabs">
+            <span class="illustration-tag">Ilustrasi Antarmuka TV (Simulasi CSS • Stream Tes Publik)</span>
+            <div class="tab-group" role="tablist" aria-label="Pratinjau layar aplikasi">
+              <button class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="panel-browse" id="tab-browse">1. Jelajah &amp; EPG</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-qr" id="tab-qr">2. Kirim via QR HP</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-player" id="tab-player">3. Pemutar &amp; OSD</button>
+            </div>
+          </div>
+
+          <div class="tv-frame">
+            <div class="tv-screen">
+              <!-- Panel 1: Browse -->
+              <div id="panel-browse" class="mock-panel" role="tabpanel" aria-labelledby="tab-browse">
+                <div class="mock-topbar">
+                  <div class="mock-brand">
+                    <span class="mock-play">▶</span>
+                    <div>
+                      <div style="font-weight:800;font-size:0.9rem">Swadaya Player</div>
+                      <div style="color:var(--sunset-orange);font-size:0.72rem">Contoh (stream tes publik) • 7 saluran</div>
+                    </div>
+                  </div>
+                  <div class="mock-search">Cari nama saluran, grup, atau nomor...</div>
+                  <div class="mock-pills">
+                    <span class="mock-pill">Urutan: Playlist</span>
+                    <span class="mock-pill">Playlist</span>
+                    <span class="mock-pill">Jadwal EPG</span>
+                    <span class="mock-pill">Pengaturan</span>
+                  </div>
+                </div>
+
+                <div class="mock-body">
+                  <div class="mock-sidebar">
+                    <div class="mock-cat active"><span>Semua</span><span class="cnt">7</span></div>
+                    <div class="mock-cat"><span>★ Favorit</span><span class="cnt">2</span></div>
+                    <div class="mock-cat"><span>◷ Terakhir Ditonton</span><span class="cnt">3</span></div>
+                    <div class="mock-cat"><span>Uji Siaran HLS</span><span class="cnt">3</span></div>
+                    <div class="mock-cat"><span>Film Terbuka Publik</span><span class="cnt">3</span></div>
+                    <div class="mock-cat"><span>Klip Demo Pendek</span><span class="cnt">1</span></div>
+                  </div>
+
+                  <div class="mock-grid">
+                    <div class="mock-ch-card focused">
+                      <div class="mock-tile" style="background:#5A336E">AB</div>
+                      <div class="mock-ch-info">
+                        <div class="mock-ch-top">
+                          <span class="mock-num">01</span>
+                          <span class="mock-title">Apple Bipbop 16:9 HD (Tes Publik)</span>
+                          <span class="mock-hd">HD</span>
+                          <span style="color:var(--gold)">★</span>
+                        </div>
+                        <div class="mock-epg">Sekarang: Uji Bitrate Adaptif HLS 16:9</div>
+                        <div class="mock-epg-next">Berikutnya (20:00): Kalibrasi Audio &amp; Frame</div>
+                      </div>
+                    </div>
+
+                    <div class="mock-ch-card">
+                      <div class="mock-tile" style="background:#7A3B4E">MB</div>
+                      <div class="mock-ch-info">
+                        <div class="mock-ch-top">
+                          <span class="mock-num">02</span>
+                          <span class="mock-title">Mux Big Buck Bunny FHD</span>
+                          <span class="mock-hd">FHD</span>
+                          <span style="color:var(--gold)">★</span>
+                        </div>
+                        <div class="mock-epg">Sekarang: Animasi Terbuka Big Buck Bunny</div>
+                        <div class="mock-epg-next">Berikutnya (20:00): Pengujian Streaming Mux</div>
+                      </div>
+                    </div>
+
+                    <div class="mock-ch-card">
+                      <div class="mock-tile" style="background:#34506B">SF</div>
+                      <div class="mock-ch-info">
+                        <div class="mock-ch-top">
+                          <span class="mock-num">05</span>
+                          <span class="mock-title">Sintel Film Terbuka HD</span>
+                          <span class="mock-hd">HD</span>
+                        </div>
+                        <div class="mock-epg">Sekarang: Film Animasi Terbuka: Sintel</div>
+                        <div class="mock-epg-next">Berikutnya (20:00): Dokumenter Proyek Durian</div>
+                      </div>
+                    </div>
+
+                    <div class="mock-ch-card">
+                      <div class="mock-tile" style="background:#2D5958">ED</div>
+                      <div class="mock-ch-info">
+                        <div class="mock-ch-top">
+                          <span class="mock-num">06</span>
+                          <span class="mock-title">Elephants Dream (Sampel Publik)</span>
+                        </div>
+                        <div class="mock-epg">Sekarang: Film Terbuka Pertama</div>
+                        <div class="mock-epg-next">Berikutnya (20:00): Arsip Animasi Orange</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 2: QR from Phone -->
+              <div id="panel-qr" class="mock-panel" role="tabpanel" aria-labelledby="tab-qr" hidden>
+                <div class="qr-mock-box">
+                  <div class="css-qr" aria-hidden="true">
+                    <i></i><i></i><i></i><i class="w"></i><i></i>
+                    <i></i><i class="w"></i><i></i><i class="w"></i><i></i>
+                    <i></i><i></i><i></i><i></i><i class="w"></i>
+                    <i class="w"></i><i></i><i class="w"></i><i></i><i></i>
+                    <i></i><i class="w"></i><i></i><i class="w"></i><i></i>
+                  </div>
+                  <div style="flex:1;min-width:220px">
+                    <div style="font-weight:800;font-size:1.1rem;margin-bottom:6px">Tambah Playlist via QR dari HP</div>
+                    <p style="margin:0 0 10px;color:var(--twilight-sub);font-size:0.86rem">
+                      Tak perlu mengetik URL panjang huruf demi huruf memakai remote TV. Pindai kode QR di jaringan Wi-Fi rumah, tempel tautan M3U di peramban HP, dan saluran langsung terbuka di TV.
+                    </p>
+                    <div style="display:inline-block;background:#110D18;border:1px solid var(--twilight-border);color:var(--sunset-orange);font-family:monospace;font-weight:700;padding:7px 12px;border-radius:8px;font-size:0.9rem">
+                      http://192.168.1.24:41820
+                    </div>
+                    <div style="margin-top:8px;color:var(--mint);font-size:0.78rem;font-weight:600">
+                      ● Server lokal aktif di jaringan Wi-Fi rumah Anda
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 3: Player & OSD -->
+              <div id="panel-player" class="mock-panel" role="tabpanel" aria-labelledby="tab-player" hidden>
+                <div class="player-mock">
+                  <div class="osd-bar" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+                    <span style="color:var(--sunset-orange);font-weight:800;font-size:0.84rem">▶ Swadaya Player</span>
+                    <div style="display:flex;gap:8px;align-items:center">
+                      <span class="mock-pill">Rasio: Pas</span>
+                      <span class="mock-pill" style="color:var(--sunset-bright)">☾ Tidur: 30 mnt</span>
+                      <strong style="font-size:0.9rem">19:45</strong>
+                    </div>
+                  </div>
+
+                  <div style="text-align:center;color:var(--twilight-muted);font-size:0.84rem">
+                    [ Area Video Layar Penuh Media3 ExoPlayer • HLS / DASH / MP4 ]
+                  </div>
+
+                  <div class="osd-bar">
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+                      <div class="mock-tile" style="background:#5A336E;width:40px;height:40px">AB</div>
+                      <div style="flex:1;min-width:0">
+                        <div style="font-weight:800;font-size:0.95rem">
+                          <span style="color:var(--sunset-orange)">01</span> &nbsp;Apple Bipbop 16:9 HD (Tes Publik)
+                        </div>
+                        <div style="font-size:0.78rem;color:var(--twilight-sub)">Sekarang: Uji Bitrate Adaptif HLS 16:9 (18:00–20:00)</div>
+                        <div class="osd-progress"><span></span></div>
+                      </div>
+                    </div>
+                    <div class="mock-pills">
+                      <span class="mock-pill" style="border-color:var(--sunset-orange);color:var(--gold)">★ Favorit</span>
+                      <span class="mock-pill">Rasio: Pas</span>
+                      <span class="mock-pill">Audio</span>
+                      <span class="mock-pill">Takarir</span>
+                      <span class="mock-pill">Jadwal EPG</span>
+                      <span class="mock-pill">Waktu Tidur</span>
+                      <span class="mock-pill">Sebelumnya (0)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tv-stand" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section id="prinsip-legal" class="honest-strip" aria-labelledby="judul-legal">
+        <div>
+          <h2 id="judul-legal">Jujur Sejak Awal: Bawa Playlist Kamu Sendiri</h2>
+          <p>
+            Swadaya Player adalah pemutar media murni—sama seperti pemutar video lokal di komputer Anda.
+            Kami tidak membundel, menjual, ataupun mengambil daftar saluran televisi berlangganan dan konten bajakan.
+            Satu-satunya daftar bawaan hanyalah <strong>Contoh (stream tes publik)</strong> berisi video pengujian resmi Apple, Mux, dan Google untuk mengecek kelancaran pemutar.
+          </p>
+        </div>
+        <ul class="honest-points">
+          <li>✓ Privasi terjaga: playlist disimpan lokal di perangkat TV Anda</li>
+          <li>✓ Tetap bisa dibuka luring dari tembolok setelah pemuatan pertama</li>
+          <li>✓ Mendukung banyak playlist sekaligus &amp; segarkan otomatis</li>
+        </ul>
+      </section>
+    </div>
+
+    <section id="fitur" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Dirancang Serius untuk Remote TV, Bukan Sekadar Aplikasi HP yang Diperlebar</h2>
+          <p>Setiap tombol memiliki cincin fokus oranye senja yang jelas, ukuran teks nyaman dibaca dari jarak sofa, dan perilaku tombol kembali yang masuk akal.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📱</div>
+            <h3>Kirim Playlist via QR dari HP</h3>
+            <p>TV membuka server mini di Wi-Fi lokal Anda. Pindai kode QR memakai kamera ponsel, tempel URL M3U atau teks M3U, lalu saluran langsung aktif di TV.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⚡</div>
+            <h3>Tangguh untuk 10.000+ Saluran &amp; Header Kustom</h3>
+            <p>Parser M3U berjalan di utas latar belakang dengan daftar tervirtualisasi bebas tersendat. Mendukung penuh <code>#EXTVLCOPT</code>, <code>#KODIPROP</code> (User-Agent, Referer, Cookie), dan <code>#EXTGRP</code>.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📅</div>
+            <h3>Panduan Acara XMLTV (EPG)</h3>
+            <p>Deteksi otomatis atribut <code>url-tvg</code> / <code>x-tvg-url</code> pada header M3U (termasuk berkas terkompresi <code>.xml.gz</code>), menampilkan info Sekarang/Berikutnya serta jadwal penuh hari ini.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🎬</div>
+            <h3>Pemutar Media3 Lengkap</h3>
+            <p>Ganti saluran cepat dengan tombol CH+/CH-, lompat langsung memakai tombol angka remote, kembali ke saluran sebelumnya (tombol 0), ubah rasio layar, pilih jalur audio/takarir, hingga pengatur waktu tidur.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🔒</div>
+            <h3>PIN Orang Tua (SHA-256 + Salt)</h3>
+            <p>Sembunyikan kategori berkonten dewasa secara otomatis atau kunci kategori tertentu secara manual hingga PIN 4 angka dimasukkan pada sesi menonton.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🎨</div>
+            <h3>3 Tema Aksen &amp; Buffer Adaptif</h3>
+            <p>Pilih nuansa fokus Oranye Senja, Emas Lembut, atau Mint Segar secara langsung, serta sesuaikan ukuran buffer ExoPlayer (Kecil, Normal, Besar) sesuai kondisi jaringan rumah.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cara-pakai" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Cara Pakai dalam 3 Langkah</h2>
+          <p>Mulai menonton tanpa pengaturan yang berbelit-belit.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">Langkah 1</span>
+            <h3>Pasang APK di Android TV</h3>
+            <p>Unduh berkas APK terbaru dari halaman GitHub Releases lalu pasang ke perangkat Android TV atau Google TV Anda.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Langkah 2</span>
+            <h3>Tambahkan Playlist Milikmu</h3>
+            <p>Pilih <strong>Tambah via QR HP</strong> untuk mengirim tautan dari ponsel, masukkan URL secara langsung, atau buka berkas <code>.m3u</code> dari USB.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Langkah 3</span>
+            <h3>Tandai Favorit &amp; Nikmati</h3>
+            <p>Gunakan pencarian instan, simpan saluran kesukaan ke kategori Favorit, dan tekan OK saat menonton untuk membuka panel kendali cepat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="closing-cta" aria-labelledby="judul-unduh">
+        <div>
+          <h2 id="judul-unduh">Siap Memasang Swadaya Player di TV Rumah?</h2>
+          <p>Unduh paket rilis resmi secara gratis melalui GitHub Releases atau pelajari kode sumbernya secara terbuka.</p>
+        </div>
+        <a class="btn-primary" href="https://github.com/frhnkrnwn/swadaya-player/releases" rel="noopener">
+          ⬇ Buka Halaman Unduhan APK
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-disclaimer">
+        <strong style="color:var(--ink-primary)">Swadaya Player v1.0.0</strong>
+        <p style="margin:6px 0 0">
+          Penafian Hukum: Swadaya Player tidak menyediakan, menyiarkan, ataupun mendistribusikan konten siaran televisi apa pun.
+          Pengguna bertanggung jawab penuh atas legalitas daftar putar M3U yang ditambahkan ke dalam aplikasi.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/frhnkrnwn/swadaya-player/releases" rel="noopener">GitHub Releases</a>
+        <a href="https://github.com/frhnkrnwn/swadaya-player" rel="noopener">Kode Sumber</a>
+        <a href="#konten-utama">Kembali ke Atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('[role="tab"]');
+      var panels = document.querySelectorAll('[role="tabpanel"]');
+      function activateTab(selectedTab) {
+        tabs.forEach(function (tab) {
+          var active = tab === selectedTab;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        var targetId = selectedTab.getAttribute('aria-controls');
+        panels.forEach(function (panel) {
+          if (panel.id === targetId) {
+            panel.removeAttribute('hidden');
+          } else {
+            panel.setAttribute('hidden', 'hidden');
+          }
+        });
+      }
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          activateTab(tab);
+        });
+        tab.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            var nextIdx = e.key === 'ArrowRight'
+              ? (idx + 1) % tabs.length
+              : (idx - 1 + tabs.length) % tabs.length;
+            tabs[nextIdx].focus();
+            activateTab(tabs[nextIdx]);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
